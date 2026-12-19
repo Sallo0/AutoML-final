@@ -1,0 +1,10 @@
+/.cache/
+/.ruff_cache/
+/.venv/
+/.tools/
+/data/
+/runs/
+/artifacts/
+/dist/
+.ipynb_checkpoints/
+__pycache__/

@@ -1,0 +1,32 @@
+[project]
+name = "chicago-taxi-duration"
+version = "0.1.0"
+description = "A PySpark pipeline for estimating Chicago taxi trip duration"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26,<2",
+    "pyspark==3.5.8",
+    # Spark ML 3.5 imports distutils, which Python 3.12 removed.
+    "setuptools>=75; python_version >= '3.12'",
+]
+
+[dependency-groups]
+dev = [
+    "flake8>=7,<8",
+    "ruff>=0.15,<1",
+    "wemake-python-styleguide>=1.8,<2",
+]
+notebook = ["jupyterlab>=4,<5", "matplotlib>=3.9,<4", "pandas>=2.2,<3"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chicago_taxi"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E4", "E7", "E9", "F", "I", "UP"]
